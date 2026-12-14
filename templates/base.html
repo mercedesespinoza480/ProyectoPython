@@ -1,0 +1,36 @@
+<!-- Marco común: título, pasos de la consulta y mensajes de error o aviso. -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}Consulta de causas{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+<body>
+  <header class="cabecera">
+    <p class="cabecera__marca">ConsultaPython</p>
+    <h1>Consulta de causas</h1>
+    <p class="cabecera__nota">Los diccionarios se llenan al consultar la API de la Función Judicial.</p>
+  </header>
+
+  <nav class="pasos" aria-label="Etapas de la consulta">
+    <a class="paso {% if paso == 'busqueda' %}paso--activo{% endif %}" href="{{ url_for('inicio') }}">1. Búsqueda</a>
+    <span>›</span>
+    <span class="paso {% if paso == 'causas' %}paso--activo{% endif %}">2. Causas ({{ total_causas }})</span>
+    <span>›</span>
+    <span class="paso {% if paso == 'incidentes' %}paso--activo{% endif %}">3. Incidentes</span>
+    <span>›</span>
+    <span class="paso {% if paso == 'actuaciones' %}paso--activo{% endif %}">4. Actuaciones</span>
+  </nav>
+
+  <main>
+    {% with mensajes = get_flashed_messages(with_categories=true) %}
+      {% for categoria, mensaje in mensajes %}
+        <p class="aviso aviso--{{ categoria }}" role="alert">{{ mensaje }}</p>
+      {% endfor %}
+    {% endwith %}
+    {% block contenido %}{% endblock %}
+  </main>
+</body>
+</html>

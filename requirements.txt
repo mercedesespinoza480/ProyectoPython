@@ -1,0 +1,6 @@
+# Servidor de la página local y plantillas HTML.
+flask>=3.0
+# Llamadas HTTP a la API de la Función Judicial.
+requests>=2.32
+# Usa los certificados de Windows al consultar el sitio judicial.
+truststore>=0.10

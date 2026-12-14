@@ -1,0 +1,43 @@
+{# Formulario de entrada. Envía los filtros a POST /buscar. #}
+{% extends "base.html" %}
+{% block titulo %}Búsqueda de causas{% endblock %}
+{% block contenido %}
+<section class="panel">
+  <h2>Filtros de búsqueda</h2>
+  <form class="formulario" method="post" action="{{ url_for('buscar') }}">
+    <div class="rejilla">
+      <label>Número de causa
+        <input type="text" name="numeroCausa" value="{{ filtros.numeroCausa }}" placeholder="Ej. 17203-2020-00640">
+      </label>
+      <label>Provincia
+        <input type="text" name="provincia" value="{{ filtros.provincia }}">
+      </label>
+      <label>Número de fiscalía
+        <input type="text" name="numeroFiscalia" value="{{ filtros.numeroFiscalia }}">
+      </label>
+      <label>Tipo de acción
+        <input type="text" name="tipoAccion" value="{{ filtros.tipoAccion }}">
+      </label>
+      <label>Cédula del actor
+        <input type="text" name="cedulaActor" value="{{ filtros.cedulaActor }}">
+      </label>
+      <label>Nombre del actor
+        <input type="text" name="nombreActor" value="{{ filtros.nombreActor }}">
+      </label>
+      <label>Cédula del demandado
+        <input type="text" name="cedulaDemandado" value="{{ filtros.cedulaDemandado }}">
+      </label>
+      <label>Nombre del demandado
+        <input type="text" name="nombreDemandado" value="{{ filtros.nombreDemandado }}">
+      </label>
+      <label>Página
+        <input type="number" name="page" min="1" value="{{ filtros.page }}">
+      </label>
+      <label>Tamaño de página
+        <input type="number" name="pageSize" min="1" max="100" value="{{ filtros.pageSize }}">
+      </label>
+    </div>
+    <button type="submit">Buscar causas</button>
+  </form>
+</section>
+{% endblock %}

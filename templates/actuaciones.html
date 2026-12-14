@@ -1,0 +1,30 @@
+{# Lista las actuaciones guardadas para el incidente elegido. #}
+{% extends "base.html" %}
+{% block titulo %}Actuaciones judiciales{% endblock %}
+{% block contenido %}
+<section class="panel">
+  <div class="panel__barra">
+    <div>
+      <h2>Actuaciones en el diccionario ({{ actuaciones|length }})</h2>
+      <p class="meta">Juicio {{ causa.idJuicio }} · Incidente {{ id_incidente }}{% if nombre_judicatura %} · {{ nombre_judicatura }}{% endif %}</p>
+    </div>
+    <a class="enlace" href="{{ url_for('ver_incidentes', id_juicio=id_juicio) }}">Volver a incidentes</a>
+  </div>
+
+  {% for act in actuaciones %}
+  <article class="actuacion">
+    <header>
+      <time>{{ act.fecha|fecha }}</time>
+      <strong>{{ (act.tipo or "")|trim or "Actuación" }}</strong>
+      {% if act.origen %}<span class="etiqueta">{{ act.origen }}</span>{% endif %}
+    </header>
+    <p>{{ act.actividad|plano or "Sin detalle de actividad." }}</p>
+    <dl>
+      <div><dt>Código</dt><dd>{{ act.codigo or "—" }}</dd></div>
+      <div><dt>Archivo</dt><dd>{{ act.nombreArchivo or "—" }}</dd></div>
+      <div><dt>Visible</dt><dd>{{ act.visible or "—" }}</dd></div>
+    </dl>
+  </article>
+  {% endfor %}
+</section>
+{% endblock %}

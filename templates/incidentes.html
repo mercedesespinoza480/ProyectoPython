@@ -1,0 +1,37 @@
+{# Muestra los grupos guardados en incidentes y el enlace a cada actuación. #}
+{% extends "base.html" %}
+{% block titulo %}Incidentes de la causa{% endblock %}
+{% block contenido %}
+<section class="panel">
+  <div class="panel__barra">
+    <div>
+      <h2>Incidentes de judicatura</h2>
+      <p class="meta">Juicio: <strong>{{ causa.idJuicio }}</strong></p>
+    </div>
+    <a class="enlace" href="{{ url_for('inicio') }}">Nueva búsqueda</a>
+  </div>
+
+  {% for grupo in grupos %}
+  <article class="grupo">
+    <header>
+      <h3>{{ grupo.nombreJudicatura or "Judicatura" }}</h3>
+      <p>{{ grupo.ciudad or "—" }} · Judicatura {{ grupo.idJudicatura or "—" }}</p>
+    </header>
+    {% for inc in grupo.lstIncidenteJudicatura or [] %}
+    <div class="incidente">
+      <div>
+        <p><strong>Incidente #{{ inc.incidente }}</strong></p>
+        <p class="meta">Id incidente: {{ inc.idIncidenteJudicatura }} · Movimiento: {{ inc.idMovimientoJuicioIncidente }}</p>
+        <p><span class="etiqueta">Actor:</span> {{ inc.lstLitiganteActor|litigantes }}</p>
+        <p><span class="etiqueta">Demandado:</span> {{ inc.lstLitiganteDemandado|litigantes }}</p>
+        <p class="meta">Creado: {{ inc.fechaCrea|fecha }}</p>
+      </div>
+      <a class="boton" href="{{ url_for('ver_actuaciones', id_juicio=id_juicio, id_incidente=inc.idIncidenteJudicatura, idJudicatura=grupo.idJudicatura, nombreJudicatura=grupo.nombreJudicatura, idMovimiento=inc.idMovimientoJuicioIncidente, incidente=inc.incidente) }}">Ver actuaciones</a>
+    </div>
+    {% else %}
+    <p>Este grupo no tiene incidentes.</p>
+    {% endfor %}
+  </article>
+  {% endfor %}
+</section>
+{% endblock %}

@@ -1,0 +1,108 @@
+INSTRUCCIONES PARA SUBIR EL PROYECTO
+Consulta de causas en Python
+Carpeta: ConsultaPython
+
+1. Qué se entrega
+
+Se sube la carpeta ConsultaPython. Es la versión en Python de la consulta de causas.
+No se sube el proyecto en C# ni el front en Angular.
+
+Dentro de la carpeta deben ir estos archivos:
+
+- main.py
+- api_judicial.py
+- requirements.txt
+- README.md
+- DOCUMENTACION.md
+- INSTRUCCIONES_SUBIR.txt
+- manuales\MANUAL_USUARIO.docx
+- manuales\MANUAL_TECNICO.docx
+- manuales\DOCUMENTACION_FUNCIONES.docx
+- manuales\INSTALACION_OTRA_MAQUINA.docx
+- manuales\EXPOSICION.pptx
+- templates\base.html
+- templates\busqueda.html
+- templates\causas.html
+- templates\incidentes.html
+- templates\actuaciones.html
+- static\estilos.css
+- diagrama\PROCESO_PYTHON.md
+- diagrama\PROCESO_PYTHON.pdf
+- diagrama\GUIA_RAPTOR.md
+- diagrama\diagrama_raptor_diccionarios.pdf
+- diagrama\proyecto_programacion.rap
+
+El diagrama de RAPTOR ya está en diagrama\proyecto_programacion.rap.
+Los manuales y las diapositivas están en la carpeta manuales.
+No suba la carpeta __pycache__. Si aparece al ejecutar el programa, bórrela
+antes de comprimir.
+
+2. Probar antes de subir
+
+Abra PowerShell en la carpeta ConsultaPython y ejecute:
+
+py -m pip install -r requirements.txt
+py main.py
+
+Luego abra en el navegador:
+
+http://127.0.0.1:5000
+
+Compruebe este recorrido:
+
+1. Pulse Buscar causas sin escribir nada. Debe pedir al menos un criterio.
+2. Escriba un número de causa, por ejemplo 17203-2020-00640, y busque.
+3. Abra Ver incidentes.
+4. Abra Ver actuaciones.
+5. Cierre la ventana de PowerShell o pulse Ctrl+C para detener el programa.
+
+Hace falta internet, porque la página consulta la API de la Función Judicial.
+El programa no usa base de datos. Los resultados quedan en diccionarios
+en memoria y se pierden al cerrar el programa.
+
+3. Comprimir
+
+1. Entre a la carpeta que contiene ConsultaPython.
+   La ruta es:
+   c:\Users\oespinoza\Documents\Visual Studio 2022\FuncJudic
+2. Clic derecho sobre la carpeta ConsultaPython.
+3. Elija Enviar a y luego Carpeta comprimida (en zip).
+4. Quedará el archivo ConsultaPython.zip.
+5. Abra el zip y confirme que están main.py, las plantillas,
+   los manuales, las diapositivas y el archivo .rap.
+6. Confirme que no está la carpeta __pycache__.
+
+4. Subir
+
+1. Entre a la plataforma de la asignatura.
+2. Abra la tarea de entrega del proyecto.
+3. Adjunte ConsultaPython.zip.
+4. En el comentario de la entrega puede escribir:
+   Proyecto en Python de consulta de causas. Incluye el diagrama de RAPTOR.
+5. Envíe la tarea y verifique que el estado quede como entregado.
+
+Si la plataforma pide los archivos sueltos y no un zip, suba la carpeta
+ConsultaPython completa, incluido el archivo .rap.
+
+5. Ejecutar en otra máquina
+
+El detalle completo está en manuales\INSTALACION_OTRA_MAQUINA.docx.
+Lo esencial:
+
+- Copie la carpeta ConsultaPython completa, con templates y static.
+  No copie __pycache__ ni .venv.
+- Instale Python 3.10 o superior desde python.org y marque
+  "Add python.exe to PATH". Con una versión menor, truststore no instala.
+- Abra PowerShell en la carpeta y ejecute:
+    py -m pip install -r requirements.txt
+    py main.py
+- Abra http://127.0.0.1:5000 en el navegador de esa misma máquina.
+- Hace falta internet. Si hay proxy, defina $env:HTTPS_PROXY antes de
+  instalar y de ejecutar.
+- Si el puerto 5000 está ocupado, cambie port=5000 en la última línea
+  de main.py por otro, por ejemplo 5001.
+- Si aparece un error de certificado, revise la fecha y hora del equipo
+  y que el sitio de la Función Judicial abra en el navegador.
+- En macOS o Linux use python3 en lugar de py.
+- Para abrir el .rap hace falta RAPTOR instalado en esa máquina.
+- Prueba final: busque 17203-2020-00640, abra incidentes y actuaciones.
